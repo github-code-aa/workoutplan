@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Intermediate and advanced weekly workout plans with morning bodyweight training, core strength, mobility, three gym sessions, and weekend badminton.">
+  <meta name="color-scheme" content="light dark">
+  <title>Weekly Workout Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f1;
+      --surface: #fff;
+      --text: #192b25;
+      --muted: #52635b;
+      --line: #d7e0d9;
+      --accent: #216747;
+      --soft: #e8f3eb;
+      --warm: #fff3dc;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip { position: absolute; top: -100px; left: 16px; padding: 10px; background: var(--surface); z-index: 1; }
+    .skip:focus { top: 10px; }
+    .wrap { max-width: 1120px; margin: auto; padding: 32px 24px 64px; }
+    header { background: #193e30; color: #fff; padding: 44px; border-radius: 26px; }
+    .eyebrow { margin: 0 0 8px; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 750; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; letter-spacing: -.04em; margin: 0 0 18px; }
+    header p { max-width: 710px; color: #dfede4; }
+    .chips, nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { border: 1px solid #769a86; border-radius: 99px; padding: 5px 13px; font-size: .85rem; }
+    nav { padding: 22px 0; }
+    nav a { background: var(--surface); border: 1px solid var(--line); padding: 8px 17px; border-radius: 99px; text-decoration: none; font-weight: 650; }
+    nav a:hover { background: var(--soft); }
+    nav a[aria-current="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 12px; }
+    h3, h4 { font-size: 1.1rem; margin: 0 0 8px; }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    .intro, .guide { background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: var(--radius); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: 24px 0; overflow: hidden; }
+    .day-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 26px; border-bottom: 1px solid var(--line); }
+    .day-head h2, .day-head h3 { margin: 0; }
+    .tag { background: var(--soft); color: var(--accent); padding: 4px 11px; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+    .sessions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .session { padding: 26px; }
+    .session + .session { border-left: 1px solid var(--line); }
+    .label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+    .muted, .duration { color: var(--muted); }
+    .duration { font-size: .9rem; }
+    ul { padding-left: 21px; margin: 10px 0 0; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .93rem; }
+    th { text-align: left; color: var(--muted); font-size: .8rem; }
+    th, td { padding: 9px 5px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th:last-child, td:last-child { width: 38%; }
+    .note { background: var(--soft); padding: 12px 15px; border-radius: 10px; margin-top: 16px; font-size: .9rem; }
+    .recovery { background: var(--warm); }
+    .guide { margin-top: 24px; }
+    .level-heading { font-size: clamp(2rem, 5vw, 2.8rem); margin-top: 12px; }
+    .level-intro { max-width: 800px; color: var(--muted); }
+    footer { color: var(--muted); text-align: center; font-size: .85rem; padding-top: 10px; }
+    @media (max-width: 720px) {
+      .wrap { padding: 16px 14px 36px; }
+      header { padding: 28px 24px; }
+      .grid, .sessions { grid-template-columns: 1fr; }
+      .session + .session { border-left: 0; border-top: 1px solid var(--line); }
+      .session, .intro, .guide { padding: 22px; }
+      .day-head { padding: 20px 22px; flex-wrap: wrap; }
+      nav { gap: 7px; }
+      nav a { padding: 7px 12px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg: #101b16; --surface: #19271f; --text: #e7efe9; --muted: #b2c3b6; --line: #3a4d3e; --accent: #99dbb2; --soft: #243f2e; --warm: #3b321e; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --line: #ccc; --accent: #174e34; --soft: #f2f6f2; --warm: #faf6ed; }
+      body { font-size: 10pt; }
+      .wrap { max-width: none; padding: 0; }
+      header { background: #fff; color: #000; padding: 16px 0; }
+      header p { color: #333; }
+      h1 { font-size: 26pt; }
+      nav, .skip { display: none; }
+      .grid, .sessions { display: block; }
+      .session + .session { border-left: 0; border-top: 1px solid var(--line); }
+      .session, .intro, .guide, .day-head { padding: 12px; }
+      .session, .intro, tr { break-inside: avoid; }
+      h2, h3, h4 { break-after: avoid; }
+      .day { margin: 14px 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#plan">Skip to workout plan</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Strength / Mobility / Consistency</p>
+      <h1>Your weekly workout plan.</h1>
+      <p>Build muscle, strengthen your legs and core, maintain flexibility, and gradually reduce body fat. Light mornings on gym days, harder bodyweight sessions between them, and badminton on weekends.</p>
+      <div class="chips">
+        <span class="chip">3 evening gym sessions</span>
+        <span class="chip">Daily morning movement</span>
+        <span class="chip">Weekend badminton</span>
+      </div>
+    </header>
+    <nav id="level-switcher" aria-label="Choose workout level">
+      <a href="#intermediate" aria-controls="intermediate" aria-current="true">Intermediate</a>
+      <a href="#advanced" aria-controls="advanced">Advanced</a>
+    </nav>
+    <main id="plan">
+      <p class="note">Choose one weekly plan, not both. Both use Monday, Wednesday and Friday evening gym sessions. RIR means repetitions in reserve: how many more clean repetitions you could perform before failure.</p>
+      <section class="level" id="intermediate" aria-labelledby="intermediate-title">
+      <h2 class="level-heading" id="intermediate-title">Intermediate</h2>
+      <p class="level-intro">The original routine: moderate gym volume, controlled bodyweight circuits and daily mobility. Start harder mornings with two rounds and build only when recovery is good.</p>
+      <nav aria-label="Intermediate days">
+        <a href="#monday">Mon</a><a href="#tuesday">Tue</a><a href="#wednesday">Wed</a>
+        <a href="#thursday">Thu</a><a href="#friday">Fri</a><a href="#saturday">Sat</a>
+        <a href="#sunday">Sun</a><a href="#technique">Core guide</a>
+      </nav>
+      <section class="intro" aria-labelledby="warmup-title">
+        <div class="grid">
+          <div>
+            <p class="label">Start here</p>
+            <h2 id="warmup-title">Daily morning warm-up</h2>
+            <p class="muted">About 5 minutes, included in the morning session time. On badminton days, use the sport-specific warm-up instead.</p>
+          </div>
+          <ul>
+            <li>March in place: 1 minute.</li>
+            <li>Arm circles: 10 each direction.</li>
+            <li>Cat-cow: 8 repetitions.</li>
+            <li>Standing trunk rotations: 8 each side.</li>
+            <li>Hip switches: 8 total.</li>
+            <li>Ankle rocks: 10 each side.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="day" id="monday" aria-labelledby="monday-title">
+        <div class="day-head"><h2 id="monday-title">Monday</h2><span class="tag">Core + Gym A</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Core strength and activation</h3>
+            <p class="duration">15-20 minutes / Light effort</p>
+            <table><caption class="skip">Monday morning exercises</caption><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps / time</th></tr></thead><tbody>
+              <tr><td>Easy skipping</td><td>3 x 30 seconds</td></tr>
+              <tr><td>Dead bug</td><td>2 x 8 each side</td></tr>
+              <tr><td>Glute bridge</td><td>2 x 12</td></tr>
+              <tr><td>Side plank</td><td>2 x 20-30 sec each side</td></tr>
+              <tr><td>Scapular push-up</td><td>2 x 10</td></tr>
+            </tbody></table>
+            <p>Finish with hip-flexor and chest stretches, 20-30 seconds each side.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>Gym A: Squat, chest and back</h3><p class="duration">50-60 minutes</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+              <tr><td>Squat or hack squat</td><td>3 x 6-8</td></tr>
+              <tr><td>Bench press</td><td>3 x 6-10</td></tr>
+              <tr><td>Chest-supported row</td><td>3 x 8-12</td></tr>
+              <tr><td>Standing calf raise</td><td>2 x 12-15</td></tr>
+              <tr><td>Lateral raise</td><td>2 x 12-20</td></tr>
+              <tr><td>Dumbbell curl</td><td>2 x 10-15</td></tr>
+            </tbody></table>
+            <p class="note">Alternate lateral raises and curls to save time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="tuesday" aria-labelledby="tuesday-title">
+        <div class="day-head"><h2 id="tuesday-title">Tuesday</h2><span class="tag">Bodyweight circuit</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Harder full-body workout</h3><p class="duration">25-35 minutes / Start with 2 rounds; build to 3</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Per round</th></tr></thead><tbody>
+              <tr><td>Push-up</td><td>8-15</td></tr>
+              <tr><td>Reverse lunge</td><td>8 each leg</td></tr>
+              <tr><td>Glute bridge</td><td>15</td></tr>
+              <tr><td>Prone W raise</td><td>10</td></tr>
+              <tr><td>Standing calf raise</td><td>15-20</td></tr>
+              <tr><td>Reverse crunch</td><td>10-12</td></tr>
+              <tr><td>Plank shoulder tap</td><td>8 each side</td></tr>
+            </tbody></table>
+            <p>Rest 30-45 seconds between exercises and 90 seconds between rounds.</p>
+            <p>Finish with 4 x 30 seconds of skipping, resting 30 seconds between intervals. Stretch calves and hip flexors afterward.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>No gym</h3>
+            <p>Easy walk for 20-30 minutes. Keep the pace comfortable.</p>
+            <p class="note">Leave about 3 good repetitions in reserve during the morning circuit. Challenging does not mean training to failure.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="wednesday" aria-labelledby="wednesday-title">
+        <div class="day-head"><h2 id="wednesday-title">Wednesday</h2><span class="tag">Mobility + Gym B</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Mobility, balance and core control</h3><p class="duration">15-20 minutes / Easy effort</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps / time</th></tr></thead><tbody>
+              <tr><td>Comfortable walk</td><td>5 minutes</td></tr>
+              <tr><td>Bird dog</td><td>2 x 8 each side</td></tr>
+              <tr><td>Front plank</td><td>2 x 20-30 seconds</td></tr>
+              <tr><td>Single-leg balance</td><td>2 x 30 sec each leg</td></tr>
+              <tr><td>Wall slide</td><td>2 x 10</td></tr>
+              <tr><td>Open-book upper-back rotation</td><td>1 x 8 each side</td></tr>
+            </tbody></table>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>Gym B: Posterior chain and single-leg strength</h3><p class="duration">50-60 minutes</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+              <tr><td>Romanian deadlift</td><td>3 x 6-10</td></tr>
+              <tr><td>Lat pulldown or assisted pull-up</td><td>3 x 8-12</td></tr>
+              <tr><td>Incline dumbbell press</td><td>3 x 8-12</td></tr>
+              <tr><td>Reverse lunge</td><td>2 x 8 each leg</td></tr>
+              <tr><td>Cable crunch</td><td>2 x 10-15</td></tr>
+              <tr><td>Triceps pushdown</td><td>2 x 10-15</td></tr>
+            </tbody></table>
+            <p class="note">Alternate cable crunches and triceps pushdowns if needed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="thursday" aria-labelledby="thursday-title">
+        <div class="day-head"><h2 id="thursday-title">Thursday</h2><span class="tag">Bodyweight + Core</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Harder bodyweight and core workout</h3><p class="duration">25-35 minutes / Start with 2 rounds; build to 3</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Per round</th></tr></thead><tbody>
+              <tr><td>Push-up</td><td>8-12</td></tr>
+              <tr><td>Bodyweight squat</td><td>12-15</td></tr>
+              <tr><td>Single-leg glute bridge</td><td>8 each side</td></tr>
+              <tr><td>Prone reverse snow angel</td><td>10</td></tr>
+              <tr><td>Bear plank</td><td>15-25 seconds</td></tr>
+              <tr><td>Slow mountain climber</td><td>8 each side</td></tr>
+              <tr><td>Bent-knee side plank</td><td>20 sec each side</td></tr>
+            </tbody></table>
+            <p>Rest 30-45 seconds between exercises and 90 seconds between rounds. Finish with 5 minutes of easy walking.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>No gym</h3>
+            <p>Optional easy walk for 15-20 minutes. Otherwise, rest.</p>
+            <p class="note">Avoid jump squats to limit fatigue before Friday gym and weekend badminton.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="friday" aria-labelledby="friday-title">
+        <div class="day-head"><h2 id="friday-title">Friday</h2><span class="tag">Light core + Gym C</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Gentle core and flexibility</h3><p class="duration">10-15 minutes / Finish feeling fresh</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps / time</th></tr></thead><tbody>
+              <tr><td>Dead bug</td><td>1 x 8 each side</td></tr>
+              <tr><td>Bird dog</td><td>1 x 8 each side</td></tr>
+              <tr><td>Side plank</td><td>1 x 20 sec each side</td></tr>
+              <tr><td>Open-book rotation</td><td>1 x 6 each side</td></tr>
+              <tr><td>Hip-flexor stretch</td><td>30 sec each side</td></tr>
+              <tr><td>Calf stretch</td><td>30 sec each side</td></tr>
+              <tr><td>Doorway chest stretch</td><td>30 sec each side</td></tr>
+            </tbody></table>
+            <p>No skipping or hard leg circuit before Saturday badminton.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>Gym C: Balanced, with lighter legs</h3><p class="duration">45-55 minutes</p>
+            <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+              <tr><td>Leg press</td><td>2 x 10-12</td></tr>
+              <tr><td>Seated dumbbell shoulder press</td><td>2 x 8-12</td></tr>
+              <tr><td>Seated cable row</td><td>3 x 8-12</td></tr>
+              <tr><td>Machine chest press</td><td>2 x 8-12</td></tr>
+              <tr><td>Leg curl</td><td>2 x 10-15</td></tr>
+            </tbody></table>
+            <p class="note">Keep 3 good repetitions in reserve on leg exercises. If Saturday badminton is demanding, reduce leg press and leg curl to one set each.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="saturday" aria-labelledby="saturday-title">
+        <div class="day-head"><h2 id="saturday-title">Saturday</h2><span class="tag">Badminton</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning / Before playing</p><h3>Badminton preparation</h3><p class="duration">5-8 minute warm-up, then play as usual</p>
+            <ul>
+              <li>Brisk walk or easy jog: 2 minutes.</li>
+              <li>Side steps: 2 x 20 seconds.</li>
+              <li>Arm circles: 10 each direction.</li>
+              <li>Ankle rocks: 10 each side.</li>
+              <li>Bodyweight squats: 10.</li>
+              <li>Alternating shallow lunges: 5 each side.</li>
+              <li>Easy practice rallies; gradually increase intensity.</li>
+            </ul>
+            <p class="note">No additional hard bodyweight session. If not playing, use Sunday's recovery routine.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>Recovery, not another workout</h3>
+            <p>Rest or walk gently for 10-15 minutes.</p>
+            <p>Gentle calf, thigh and hip stretches: 20-30 seconds each side. No gym.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="day" id="sunday" aria-labelledby="sunday-title">
+        <div class="day-head"><h2 id="sunday-title">Sunday</h2><span class="tag">Recovery / Optional badminton</span></div>
+        <div class="sessions">
+          <div class="session">
+            <p class="label">Morning</p><h3>Recovery and flexibility</h3><p class="duration">15-25 minutes</p>
+            <ul>
+              <li>Easy walk: 10-15 minutes.</li>
+              <li>Cat-cow: 8 repetitions.</li>
+              <li>Hip switches: 8 total.</li>
+              <li>Open-book rotation: 6 each side.</li>
+              <li>Child's pose: 20-30 seconds.</li>
+              <li>Gentle hamstring, calf and hip-flexor stretches: 30 seconds each side.</li>
+            </ul>
+            <p class="note recovery">If playing badminton instead, use Saturday's warm-up and skip extra conditioning.</p>
+          </div>
+          <div class="session">
+            <p class="label">Evening</p><h3>Rest</h3>
+            <p>Optional gentle mobility for 5 minutes. No gym or hard bodyweight workout.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" id="technique" aria-labelledby="technique-title">
+        <p class="label">Quality over quantity</p><h2 id="technique-title">Core exercise technique</h2>
+        <p>Move slowly, breathe throughout, and stop before your technique breaks down.</p>
+        <table><thead><tr><th scope="col">Exercise</th><th scope="col">Technique cue</th></tr></thead><tbody>
+          <tr><td>Dead bug</td><td>Keep your lower back gently against the floor; extend opposite arm and leg without arching.</td></tr>
+          <tr><td>Bird dog</td><td>From hands and knees, extend opposite arm and leg without rotating your hips.</td></tr>
+          <tr><td>Front plank</td><td>Keep ribs down and glutes engaged. Stop before your lower back sags.</td></tr>
+          <tr><td>Side plank</td><td>Keep hips lifted and body aligned. Bend your knees to make it easier.</td></tr>
+          <tr><td>Reverse crunch</td><td>Curl your pelvis slightly off the floor without swinging your legs.</td></tr>
+          <tr><td>Plank shoulder tap</td><td>Keep feet wide and hips still while alternating shoulder taps.</td></tr>
+          <tr><td>Bear plank</td><td>Start on hands and knees, then lift knees slightly while keeping your back neutral.</td></tr>
+          <tr><td>Slow mountain climber</td><td>From a high plank, bring one knee forward at a time without bouncing or rounding your back.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="guide" aria-labelledby="progress-title">
+        <h2 id="progress-title">Effort, progression and recovery</h2>
+        <div class="grid">
+          <div>
+            <h3>Train with purpose</h3>
+            <ul>
+              <li>Before gym: 5-7 minutes of easy cardio and dynamic movement, followed by progressively heavier warm-up sets for your first demanding lift. These do not count as working sets.</li>
+              <li>Leave about 2 good repetitions in reserve on gym exercises and 3 on Friday's leg exercises.</li>
+              <li>Rest 2-3 minutes between demanding gym lifts and 60-90 seconds on smaller exercises.</li>
+              <li>Increase gym weights by the smallest increment when all sets reach the top of the rep range with clean technique.</li>
+              <li>Keep gym-day mornings light. Start Tuesday and Thursday with 2 rounds; progress to 3 only when recovery is good. Allow up to 40 minutes for 3 rounds rather than rushing.</li>
+              <li>Progress core holds toward 40 seconds before choosing a harder variation.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Recover and build consistency</h3>
+            <ul>
+              <li>If morning workouts affect gym performance or badminton, remove a circuit round or the skipping first.</li>
+              <li>Use incline push-ups if regular push-ups are too difficult. Replace skipping with brisk marching if needed.</li>
+              <li>Stretch gently without bouncing. Mild tension is fine; stop movements that cause pain.</li>
+              <li>Aim for 120-150 g of protein daily and 7-9 hours of sleep.</li>
+              <li>Use a modest calorie deficit for gradual fat loss rather than an aggressive cut.</li>
+              <li>Track waist measurements weekly and gym performance each session; assess trends over 8-12 weeks.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Core training builds strength; belly fat and love handles decrease through overall fat loss, not targeted exercises. More exercises are not automatically better.</p>
+      </section>
+      </section>
+
+      <section class="level" id="advanced" aria-labelledby="advanced-title" hidden>
+        <h2 class="level-heading" id="advanced-title">Advanced</h2>
+        <p class="level-intro">Heavier strength work, controlled bodyweight progressions and planned recovery. Use this plan when your main-lift technique is confident and you recover well from the intermediate routine. Advanced does not mean making every session exhausting.</p>
+        <nav aria-label="Advanced days">
+          <a href="#advanced-monday">Mon</a><a href="#advanced-tuesday">Tue</a>
+          <a href="#advanced-wednesday">Wed</a><a href="#advanced-thursday">Thu</a>
+          <a href="#advanced-friday">Fri</a><a href="#advanced-saturday">Sat</a>
+          <a href="#advanced-sunday">Sun</a><a href="#advanced-progress">Progression</a>
+        </nav>
+        <section class="intro" aria-labelledby="advanced-warmup-title">
+          <div class="grid">
+            <div>
+              <p class="label">Every morning</p>
+              <h3 id="advanced-warmup-title">Daily warm-up</h3>
+              <p class="muted">5-7 minutes. Before badminton, use the sport-specific warm-up instead.</p>
+            </div>
+            <ul>
+              <li>Brisk marching: 60 seconds.</li>
+              <li>Arm circles: 10 each direction.</li>
+              <li>Cat-cow: 8 repetitions.</li>
+              <li>Hip switches: 8 total.</li>
+              <li>Ankle rocks: 10 each side.</li>
+              <li>Squat-to-stand: 6 controlled repetitions.</li>
+              <li>Scapular push-ups: 10 repetitions.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-monday" aria-labelledby="advanced-monday-title">
+          <div class="day-head"><h3 id="advanced-monday-title">Monday</h3><span class="tag">Core + Gym A</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Core strength and control</h4>
+              <p class="duration">20-25 minutes / Not a hard conditioning session</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps / time</th></tr></thead><tbody>
+                <tr><td>Dead bug with slow leg extension</td><td>2 x 8 each side</td></tr>
+                <tr><td>Long-lever plank</td><td>2 x 20-30 seconds</td></tr>
+                <tr><td>Side plank with top-leg lift</td><td>2 x 6-8 each side</td></tr>
+                <tr><td>Single-leg glute bridge</td><td>2 x 10 each leg</td></tr>
+                <tr><td>Wall slide</td><td>2 x 10</td></tr>
+              </tbody></table>
+              <p>For long-lever planks, place elbows slightly farther forward. Use a regular side plank if your hips cannot stay aligned during leg lifts.</p>
+              <p>Finish with gentle hip-flexor and chest stretches.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>Gym A: Squat and horizontal strength</h4>
+              <p class="duration">Approximately 60 minutes</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+                <tr><td>Back squat</td><td>3 x 4-6</td></tr>
+                <tr><td>Barbell bench press</td><td>3 x 5-8</td></tr>
+                <tr><td>Weighted pull-up or challenging lat pulldown</td><td>3 x 6-8</td></tr>
+                <tr><td>Seated leg curl</td><td>2 x 10-15</td></tr>
+                <tr><td>Dumbbell lateral raise</td><td>2 x 12-20</td></tr>
+                <tr><td>Standing calf raise</td><td>2 x 10-15</td></tr>
+              </tbody></table>
+              <p class="note">Keep 2 RIR on compounds and 1-2 RIR on accessories. Alternate lateral raises and calf raises to save time.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-tuesday" aria-labelledby="advanced-tuesday-title">
+          <div class="day-head"><h3 id="advanced-tuesday-title">Tuesday</h3><span class="tag">Bodyweight strength</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Advanced bodyweight strength</h4>
+              <p class="duration">30-40 minutes / Straight sets, not a timed circuit</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+                <tr><td>Tempo push-up: 3 seconds lowering, brief pause</td><td>3 x 8-12</td></tr>
+                <tr><td>Reverse lunge: 3 seconds lowering</td><td>3 x 8 each leg</td></tr>
+                <tr><td>Single-leg calf raise</td><td>2 x 12-20 each leg</td></tr>
+                <tr><td>Prone W-to-Y raise</td><td>2 x 8-10</td></tr>
+                <tr><td>Reverse crunch with controlled pelvic curl</td><td>3 x 10-15</td></tr>
+                <tr><td>Bear-plank shoulder tap</td><td>2 x 6-10 each side</td></tr>
+              </tbody></table>
+              <p>Rest 60-90 seconds, longer if needed to preserve technique. Keep 2-3 RIR.</p>
+              <p>Optional finish: 5 x 30 seconds of skipping, with 30 seconds' rest. Omit if calves or Achilles tendons feel sore.</p>
+              <p class="note">First two weeks: use only 2 working sets per exercise. Build toward the listed volume only when recovery is good.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>No gym</h4>
+              <p>Easy walk for 20-30 minutes, or rest.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-wednesday" aria-labelledby="advanced-wednesday-title">
+          <div class="day-head"><h3 id="advanced-wednesday-title">Wednesday</h3><span class="tag">Recovery + Gym B</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Mobility and recovery</h4>
+              <p class="duration">15-20 minutes / Deliberately easy</p>
+              <ul>
+                <li>Comfortable walk: 5 minutes.</li>
+                <li>Bird dog with a 3-second pause: 2 x 6 each side.</li>
+                <li>Open-book rotation: 8 each side.</li>
+                <li>Controlled hip switches: 10 total.</li>
+                <li>Single-leg balance with gentle forward reach: 2 x 5 each side.</li>
+                <li>Hip-flexor, calf and chest stretches: 30 seconds each side.</li>
+              </ul>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>Gym B: Hinge and single-leg strength</h4>
+              <p class="duration">Approximately 60 minutes</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+                <tr><td>Romanian deadlift</td><td>3 x 5-8</td></tr>
+                <tr><td>Incline dumbbell press</td><td>3 x 8-10</td></tr>
+                <tr><td>Chest-supported row</td><td>3 x 8-12</td></tr>
+                <tr><td>Bulgarian split squat</td><td>2 x 8-10 each leg</td></tr>
+                <tr><td>Cable Pallof press</td><td>2 x 10 each side</td></tr>
+                <tr><td>Triceps rope pushdown</td><td>2 x 10-15</td></tr>
+              </tbody></table>
+              <p class="note">Keep 2 RIR, especially on deadlifts and split squats. Alternate Pallof presses and pushdowns if needed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-thursday" aria-labelledby="advanced-thursday-title">
+          <div class="day-head"><h3 id="advanced-thursday-title">Thursday</h3><span class="tag">Bodyweight + Core</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Advanced core and upper-body control</h4>
+              <p class="duration">25-35 minutes / Moderate lower-body effort</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps / time</th></tr></thead><tbody>
+                <tr><td>Pike push-up</td><td>2 x 6-10</td></tr>
+                <tr><td>Bodyweight squat: 3 seconds lowering</td><td>2 x 12</td></tr>
+                <tr><td>Glute-bridge march</td><td>2 x 10 each side</td></tr>
+                <tr><td>Prone reverse snow angel</td><td>2 x 10-12</td></tr>
+                <tr><td>Hollow-body hold</td><td>3 x 15-30 seconds</td></tr>
+                <tr><td>Side-plank reach-through</td><td>2 x 8 each side</td></tr>
+                <tr><td>Slow cross-body mountain climber</td><td>2 x 8 each side</td></tr>
+              </tbody></table>
+              <p>Rest 60-90 seconds. Keep 3 RIR on push-ups and squats so Friday's gym performance is not compromised.</p>
+              <p class="note">For hollow holds, bend your knees or keep your arms beside you if your lower back lifts off the floor.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>No gym</h4>
+              <p>Optional comfortable walk for 15-20 minutes. No extra intervals or jumping.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-friday" aria-labelledby="advanced-friday-title">
+          <div class="day-head"><h3 id="advanced-friday-title">Friday</h3><span class="tag">Preparation + Gym C</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Movement preparation</h4>
+              <p class="duration">10-15 minutes</p>
+              <ul>
+                <li>Daily morning warm-up.</li>
+                <li>Dead bug: 1 x 8 each side.</li>
+                <li>Bird dog: 1 x 6 each side.</li>
+                <li>Side plank: 1 x 20 seconds each side.</li>
+                <li>Gentle calf and hip-flexor stretches: 30 seconds each side.</li>
+              </ul>
+              <p class="note">No skipping or hard leg work.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>Gym C: Upper-body emphasis, lighter legs</h4>
+              <p class="duration">Approximately 60 minutes</p>
+              <table><thead><tr><th scope="col">Exercise</th><th scope="col">Sets x reps</th></tr></thead><tbody>
+                <tr><td>Leg press</td><td>2 x 10-12</td></tr>
+                <tr><td>Seated dumbbell shoulder press</td><td>2 x 6-10</td></tr>
+                <tr><td>Neutral-grip pulldown</td><td>3 x 8-12</td></tr>
+                <tr><td>Machine chest press</td><td>2 x 8-12</td></tr>
+                <tr><td>Leg curl</td><td>2 x 10-15</td></tr>
+                <tr><td>Cable lateral raise</td><td>2 x 12-20</td></tr>
+                <tr><td>Dumbbell curl</td><td>2 x 10-15</td></tr>
+              </tbody></table>
+              <p>Keep 3 RIR on leg work, 2 RIR on upper-body compounds and 1-2 RIR on accessories. Alternate lateral raises and curls.</p>
+              <p class="note">If Saturday badminton is intense, reduce leg press and leg curl to one set each.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-saturday" aria-labelledby="advanced-saturday-title">
+          <div class="day-head"><h3 id="advanced-saturday-title">Saturday</h3><span class="tag">Badminton</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning / Before playing</p><h4>Badminton</h4>
+              <p class="duration">8-10 minute warm-up, then play as usual</p>
+              <ul>
+                <li>Brisk walk progressing to an easy jog: 2 minutes.</li>
+                <li>Side shuffles: 2 x 20 seconds.</li>
+                <li>Ankle rocks and calf raises: 10 each.</li>
+                <li>Controlled forward and lateral lunges: 5 each side.</li>
+                <li>Arm circles and easy shadow swings.</li>
+                <li>Practice rallies, gradually increasing speed.</li>
+              </ul>
+              <p class="note">No additional hard bodyweight session. If not playing, use the advanced Sunday recovery routine.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>Recovery</h4>
+              <p>Rest or walk gently for 10-15 minutes. Gentle calf, thigh and hip stretches.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="day" id="advanced-sunday" aria-labelledby="advanced-sunday-title">
+          <div class="day-head"><h3 id="advanced-sunday-title">Sunday</h3><span class="tag">Recovery / Optional badminton</span></div>
+          <div class="sessions">
+            <div class="session">
+              <p class="label">Morning</p><h4>Recovery or second badminton session</h4>
+              <ul>
+                <li>Easy walk: 20-30 minutes.</li>
+                <li>Hip switches: 10 total.</li>
+                <li>Open-book rotation: 8 each side.</li>
+                <li>Gentle hamstring, calf and hip-flexor stretches: 30 seconds each side.</li>
+              </ul>
+              <p class="note recovery">If playing badminton, use the advanced Saturday warm-up and skip additional training.</p>
+            </div>
+            <div class="session">
+              <p class="label">Evening</p><h4>Rest</h4>
+              <p>No strength training. Prioritize sleep before Monday.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide" id="advanced-progress" aria-labelledby="advanced-progress-title">
+          <h3 id="advanced-progress-title">Advanced progression and recovery</h3>
+          <div class="grid">
+            <div>
+              <h4>Strength and skill</h4>
+              <ul>
+                <li>Warm up for 5-7 minutes, then use progressively heavier preparation sets before demanding lifts. Warm-up sets do not count as working sets.</li>
+                <li>Rest 2-3 minutes on compounds, up to 4 minutes when needed, and 60-90 seconds on accessories. Session lengths are estimates; do not rush heavy sets to meet the clock.</li>
+                <li>Increase weight by the smallest increment when every set reaches the top of its range at the prescribed RIR.</li>
+                <li>For bodyweight work, reach the top of the rep range with clean technique before choosing a harder variation. Change one variable at a time: repetitions, leverage, tempo or sets.</li>
+                <li>First two weeks: use only 2 working sets per Tuesday exercise. Build toward the listed volume only if recovery remains good.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Recovery and definition</h4>
+              <ul>
+                <li>Every 4-6 weeks, take an easier week: approximately halve working sets and leave 3-4 RIR.</li>
+                <li>Reduce training sooner if performance repeatedly falls or soreness affects badminton. Remove optional skipping or morning sets first.</li>
+                <li>Keep protein around 120-150 g/day, sleep 7-9 hours and use a modest calorie deficit for gradual fat loss.</li>
+                <li>Breathe throughout core exercises. Use controlled movement and stop if a movement causes pain.</li>
+                <li>Extra core work improves strength but does not selectively remove belly fat.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">Follow either Intermediate or Advanced for the week. Do not combine their sessions or add advanced morning work on top of the intermediate routine.</p>
+        </section>
+      </section>
+    </main>
+    <footer>A repeatable week, not a race. This page works offline and can be printed using your browser's Print command.</footer>
+  </div>
+  <script>
+    const levels = Array.from(document.querySelectorAll('.level'));
+    const levelLinks = Array.from(document.querySelectorAll('#level-switcher a'));
+
+    function syncLevel() {
+      const target = document.getElementById(location.hash.slice(1));
+      const selected = target?.closest('.level') || levels[0];
+
+      for (const level of levels) {
+        level.hidden = level !== selected;
+      }
+      for (const link of levelLinks) {
+        if (link.getAttribute('aria-controls') === selected.id) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+      if (target && selected.contains(target)) {
+        target.scrollIntoView();
+      }
+    }
+
+    window.addEventListener('hashchange', syncLevel);
+    syncLevel();
+  </script>
+</body>
+</html>
